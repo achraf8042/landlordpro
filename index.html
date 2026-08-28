@@ -3,704 +3,793 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="index, follow">
-    <title>LandlordPro - Tenant Payment Tracking App</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="description" content="LandlordPro is a simple and private rent tracker app for landlords. Track rent payments, tenants, properties, finances, expenses, and tenant reminders from Android.">
+    <meta name="keywords" content="LandlordPro, rent tracker app, landlord app, tenant tracker, tenant payment tracker, property finance tracker, rent reminder app">
+    <meta name="author" content="LandlordPro">
+    <link rel="canonical" href="https://landlordpro.netlify.app/">
+    <link rel="icon" href="assets/play-store/app-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="LandlordPro - Rent Tracker App for Landlords">
+    <meta property="og:description" content="Track rent payments and send reminders to tenants. Simple and private.">
+    <meta property="og:url" content="https://landlordpro.netlify.app/">
+    <meta property="og:image" content="https://landlordpro.netlify.app/assets/play-store/app-icon.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="LandlordPro - Rent Tracker App">
+    <meta name="twitter:description" content="Track rent payments and send reminders to tenants. Simple and private.">
+    <title>LandlordPro - Rent Tracker App for Landlords</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         :root {
-            --primary: #2563eb;
-            --secondary: #1e40af;
-            --accent: #7c3aed;
-            --light-bg: #f8fafc;
-            --text-dark: #1e293b;
+            --lp-primary: #2563eb;
+            --lp-secondary: #16008a;
+            --lp-accent: #5426f2;
+            --lp-ink: #172033;
+            --lp-muted: #5f6f86;
+            --lp-soft: #f7f9fc;
+            --lp-line: #dce5f1;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: var(--text-dark);
+            color: var(--lp-ink);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
         }
 
-        /* Hero Section */
+        p,
+        li,
+        .hero-subtitle,
+        .section-subtitle,
+        .text-secondary,
+        .lead {
+            font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            word-spacing: 0.08rem;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .app-nav {
+            background: linear-gradient(135deg, #087bff 0%, #2633d8 48%, #4b16c8 100%);
+            box-shadow: 0 10px 26px rgba(22, 0, 138, 0.22);
+        }
+
+        .app-nav .navbar-brand,
+        .app-nav .nav-link {
+            color: #fff;
+        }
+
+        .app-nav .nav-link {
+            border-radius: 999px;
+            font-weight: 700;
+            margin: 0 0.1rem;
+            opacity: 0.86;
+            padding-left: 0.9rem;
+            padding-right: 0.9rem;
+        }
+
+        .app-nav .nav-link:hover,
+        .app-nav .nav-link:focus {
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            opacity: 1;
+        }
+
+        .app-nav .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.36);
+        }
+
+        .brand-icon {
+            border-radius: 8px;
+            height: 34px;
+            margin-right: 0.5rem;
+            width: 34px;
+        }
+
         .hero-section {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: white;
-            padding: 100px 0;
-            position: relative;
-            overflow: hidden;
+            background:
+                radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.22), transparent 28%),
+                radial-gradient(circle at 86% 10%, rgba(125, 92, 255, 0.44), transparent 34%),
+                linear-gradient(135deg, #087bff 0%, #2633d8 46%, #16008a 100%);
+            color: #fff;
+            padding: 86px 0 72px;
         }
 
-        .hero-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,128C672,128,768,160,864,160C960,160,1056,128,1152,122.7C1248,117,1344,107,1392,101.3L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
-            background-repeat: no-repeat;
-            background-position: bottom;
-            pointer-events: none;
+        .hero-section .hero-subtitle,
+        .hero-section .text-secondary {
+            color: rgba(255, 255, 255, 0.82) !important;
         }
 
-        .hero-content {
-            position: relative;
-            z-index: 1;
+        .hero-section .text-primary {
+            color: #dbeafe !important;
+        }
+
+        .hero-section .btn-outline-primary {
+            --bs-btn-color: #fff;
+            --bs-btn-border-color: rgba(255, 255, 255, 0.72);
+            --bs-btn-hover-bg: #fff;
+            --bs-btn-hover-border-color: #fff;
+            --bs-btn-hover-color: #2633d8;
         }
 
         .hero-title {
-            font-size: 3.5rem;
+            font-size: clamp(2.2rem, 5vw, 4.25rem);
             font-weight: 800;
-            margin-bottom: 20px;
-            line-height: 1.2;
+            line-height: 1.05;
+            letter-spacing: 0;
+            word-spacing: 0;
         }
 
-        .hero-subtitle {
-            font-size: 1.3rem;
-            margin-bottom: 30px;
-            opacity: 0.95;
-        }
-
-        .app-preview {
-            max-width: 350px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* Section Styling */
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 50px;
-            text-align: center;
-            color: var(--text-dark);
-        }
-
+        .hero-subtitle,
         .section-subtitle {
+            color: var(--lp-muted);
             font-size: 1.1rem;
-            color: #64748b;
-            text-align: center;
-            margin-bottom: 30px;
+            line-height: 1.7;
         }
 
-        /* Problems Section */
-        .problems-section {
-            background-color: var(--light-bg);
-            padding: 80px 0;
+        .btn-primary {
+            --bs-btn-bg: var(--lp-primary);
+            --bs-btn-border-color: var(--lp-primary);
+            --bs-btn-hover-bg: #1d4ed8;
+            --bs-btn-hover-border-color: #1d4ed8;
         }
 
-        .problem-card {
-            background: white;
-            border-radius: 12px;
-            padding: 30px;
-            margin-bottom: 25px;
-            border-left: 4px solid #ef4444;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        .play-badge {
+            align-items: center;
+            background: #111827;
+            border-radius: 8px;
+            color: #fff;
+            display: inline-flex;
+            gap: 0.75rem;
+            min-height: 58px;
+            padding: 0.65rem 1rem;
+            text-decoration: none;
         }
 
-        .problem-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        .play-badge:hover {
+            background: #000;
+            color: #fff;
         }
 
-        .problem-icon {
-            font-size: 2rem;
-            color: #ef4444;
-            margin-bottom: 15px;
+        .play-triangle {
+            border-bottom: 12px solid transparent;
+            border-left: 20px solid #34d399;
+            border-top: 12px solid transparent;
+            display: inline-block;
+            height: 0;
+            width: 0;
         }
 
-        .problem-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 10px;
-            color: var(--text-dark);
+        .hero-shot {
+            background: #fff;
+            border: 1px solid var(--lp-line);
+            border-radius: 24px;
+            display: block;
+            box-shadow: 0 26px 52px rgba(22, 0, 138, 0.2);
+            margin: 2rem auto 0;
+            max-width: 360px;
+            padding: 0.65rem;
+            width: 100%;
         }
 
-        .problem-text {
-            color: #64748b;
-            line-height: 1.6;
+        .app-icon-large {
+            border-radius: 22px;
+            box-shadow: 0 18px 34px rgba(37, 99, 235, 0.28);
+            height: 78px;
+            width: 78px;
         }
 
-        /* Features Section */
-        .features-section {
-            padding: 80px 0;
-            background: white;
+        .section-padding {
+            padding: 76px 0;
         }
 
-        .feature-box {
-            text-align: center;
-            padding: 30px;
-            border-radius: 12px;
-            background: var(--light-bg);
-            margin-bottom: 30px;
-            transition: all 0.3s ease;
+        .section-title {
+            font-size: clamp(1.85rem, 4vw, 2.75rem);
+            font-weight: 800;
+            letter-spacing: 0;
+            word-spacing: 0;
+        }
+
+        .bg-soft {
+            background: var(--lp-soft);
+        }
+
+        .section-problems {
+            background: #eef6ff;
+        }
+
+        .section-features {
+            background: #ffffff;
+        }
+
+        .section-screenshots {
+            background: linear-gradient(135deg, #111827 0%, #1d1b69 52%, #3b168d 100%);
+            color: #fff;
+        }
+
+        .section-screenshots .section-subtitle {
+            color: rgba(255, 255, 255, 0.76);
+        }
+
+        .section-benefits {
+            background: #f5f3ff;
+        }
+
+        .section-blog {
+            background: #f0fdfa;
+        }
+
+        .section-faq {
+            background: #fff7ed;
+        }
+
+        .problem-card,
+        .feature-card,
+        .blog-card,
+        .faq-item {
+            border: 1px solid var(--lp-line);
+            border-radius: 8px;
             height: 100%;
         }
 
-        .feature-box:hover {
-            background: white;
-            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.12);
-            transform: translateY(-10px);
+        .problem-card,
+        .faq-item {
+            background: #fff;
+            padding: 1.5rem;
         }
 
-        .feature-icon {
-            width: 70px;
-            height: 70px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            color: white;
-            margin: 0 auto 20px;
+        .problem-label {
+            color: #b91c1c;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.08rem;
+            text-transform: uppercase;
         }
 
-        .feature-title {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: var(--text-dark);
+        .feature-card {
+            background: #fff;
+            overflow: hidden;
+            transition: box-shadow 180ms ease, transform 180ms ease;
         }
 
-        .feature-text {
-            color: #64748b;
-            line-height: 1.6;
-            font-size: 0.95rem;
+        .feature-card:hover {
+            box-shadow: 0 18px 32px rgba(23, 32, 51, 0.11);
+            transform: translateY(-4px);
         }
 
-        /* Benefits Section */
-        .benefits-section {
-            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(124, 58, 237, 0.05) 100%);
-            padding: 80px 0;
+        .feature-image {
+            background: #edf4ff;
+            border-bottom: 1px solid var(--lp-line);
+            box-sizing: border-box;
+            height: 360px;
+            object-fit: contain;
+            padding: 1rem;
+            width: 100%;
         }
 
-        .benefit-item {
-            display: flex;
-            margin-bottom: 30px;
-            align-items: flex-start;
+        .screenshot-strip {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
         }
 
-        .benefit-icon {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
+        .screenshot-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.5rem;
-            margin-right: 20px;
-            flex-shrink: 0;
+            padding: 0.75rem;
         }
 
-        .benefit-content h4 {
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: var(--text-dark);
+        .screenshot-card img {
+            border-radius: 8px;
+            width: 100%;
         }
 
-        .benefit-content p {
-            color: #64748b;
-            margin: 0;
-            line-height: 1.6;
+        @media (max-width: 991.98px) {
+            .app-nav .navbar-collapse {
+                background: rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.18);
+                border-radius: 8px;
+                margin-top: 0.75rem;
+                padding: 0.75rem;
+            }
+
+            .app-nav .nav-link {
+                margin-bottom: 0.2rem;
+            }
         }
 
-        /* CTA Section */
-        .cta-section {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: white;
-            padding: 80px 0;
-            text-align: center;
+        @media (max-width: 575.98px) {
+            .hero-section {
+                padding: 56px 0 48px;
+            }
+
+            .section-padding {
+                padding: 54px 0;
+            }
+
+            .hero-shot {
+                border-radius: 18px;
+                margin-top: 1rem;
+            }
+
+            .feature-image {
+                height: 300px;
+            }
         }
 
-        .cta-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 20px;
+        .feature-body {
+            padding: 1.35rem;
         }
 
-        .cta-subtitle {
-            font-size: 1.2rem;
-            margin-bottom: 40px;
-            opacity: 0.95;
+        .feature-kicker {
+            color: var(--lp-primary);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.08rem;
+            text-transform: uppercase;
         }
 
-        .app-store-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-bottom: 40px;
+        .benefit-number {
+            color: var(--lp-primary);
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
         }
 
-        .store-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: #000000;
-            color: white;
-            padding: 12px 24px;
-            border-radius: 6px;
+        .blog-card {
+            background: #fff;
+            padding: 1.5rem;
+        }
+
+        .blog-card a {
+            color: var(--lp-ink);
             text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
         }
 
-        .store-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        .blog-card a:hover {
+            color: var(--lp-primary);
         }
 
-        .store-button-icon {
-            font-size: 1.5rem;
+        .cta-section {
+            background: #172033;
+            color: #fff;
+            padding: 72px 0;
         }
 
-        /* Header/Nav */
-        .navbar {
-            background: white;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
+        .cta-section p {
+            color: #d9e2ee;
         }
 
-        .navbar-brand {
-            font-weight: 700;
-            font-size: 1.5rem;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-link {
-            color: var(--text-dark) !important;
-            font-weight: 500;
-            margin: 0 10px;
-            transition: color 0.3s ease;
-        }
-
-        .nav-link:hover {
-            color: var(--primary) !important;
-        }
-
-        /* Footer */
         footer {
-            background: #1e293b;
-            color: white;
-            padding: 40px 0 20px;
+            background: #0f172a;
+            color: #dbe4f0;
+            padding: 44px 0 24px;
         }
 
         .footer-link {
             color: #cbd5e1;
             text-decoration: none;
-            transition: color 0.3s ease;
         }
 
         .footer-link:hover {
-            color: white;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero-title {
-                font-size: 2rem;
-            }
-
-            .hero-subtitle {
-                font-size: 1rem;
-            }
-
-            .section-title {
-                font-size: 1.8rem;
-            }
-
-            .cta-title {
-                font-size: 1.8rem;
-            }
-
-            .app-store-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .store-button {
-                width: 100%;
-                max-width: 250px;
-                justify-content: center;
-            }
+            color: #fff;
         }
     </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "LandlordPro",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Android",
+        "alternateName": "LandlordPro - Rent Tracker",
+        "description": "Track rent payments and send reminders to tenants. Simple and private.",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.digispher.landlordpro",
+        "featureList": [
+            "Property and unit management",
+            "Rent payment tracking",
+            "Finance center",
+            "Operating expense tracking",
+            "Tenant reminders",
+            "Currency settings"
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is LandlordPro used for?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "LandlordPro helps landlords track rent payments, tenants, properties, finances, expenses, and tenant reminders from an Android phone."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Can LandlordPro track expenses?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. The Play Store screenshots show a finance center with income and expense tracking for rental operations."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is LandlordPro available on Google Play?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. LandlordPro is available for Android users on Google Play."
+                }
+            }
+        ]
+    }
+    </script>
 </head>
 <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light">
+    <nav class="navbar navbar-expand-lg navbar-dark app-nav sticky-top" aria-label="Main navigation">
         <div class="container">
-            <a class="navbar-brand" href="#home">
-                <i class="fas fa-building"></i> LandlordPro
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#home">
+                <img class="brand-icon" src="assets/play-store/app-icon.png" width="68" height="68" alt="" aria-hidden="true">
+                LandlordPro
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#problems">Problems</a></li>
                     <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#benefits">Benefits</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#expenses">Expenses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
                     <li class="nav-item"><a class="nav-link" href="#download">Download</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero-section" id="home">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-6 hero-content">
-                    <h1 class="hero-title">Manage Your Rental Business Effortlessly</h1>
-                    <p class="hero-subtitle">LandlordPro helps small landlords track tenant payments, send reminders via WhatsApp & SMS, and manage their entire rental portfolio with ease.</p>
-                    <div>
-                        <a href="#download" class="btn btn-light btn-lg" style="color: var(--primary); font-weight: 600;">
-                            <i class="fas fa-download"></i> Download Now
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-6 app-preview">
-                    <!-- App Phone Mockup -->
-                    <svg viewBox="0 0 300 600" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 20px 40px rgba(0,0,0,0.2));">
-                        <!-- Phone Frame -->
-                        <rect width="300" height="600" rx="30" fill="white" stroke="#1e293b" stroke-width="3"/>
-                        <rect x="10" y="10" width="280" height="580" rx="25" fill="white"/>
-                        
-                        <!-- Status Bar -->
-                        <rect x="15" y="15" width="270" height="25" fill="#2563eb"/>
-                        <text x="150" y="32" text-anchor="middle" fill="white" font-size="12" font-weight="bold">9:41</text>
-                        
-                        <!-- Header -->
-                        <rect x="15" y="45" width="270" height="60" fill="#2563eb"/>
-                        <text x="30" y="70" fill="white" font-size="20" font-weight="bold">Dashboard</text>
-                        <text x="30" y="95" fill="white" font-size="11" opacity="0.8">Today's Summary</text>
-                        
-                        <!-- Stats Box 1 -->
-                        <rect x="20" y="115" width="260" height="70" rx="8" fill="#f0f9ff" stroke="#2563eb" stroke-width="1"/>
-                        <text x="30" y="135" fill="#64748b" font-size="11">Outstanding Payments</text>
-                        <text x="30" y="155" fill="#2563eb" font-size="24" font-weight="bold">$45,000</text>
-                        <text x="30" y="175" fill="#94a3b8" font-size="10">5 pending payments</text>
-                        
-                        <!-- Stats Box 2 -->
-                        <rect x="20" y="195" width="260" height="70" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1"/>
-                        <text x="30" y="215" fill="#64748b" font-size="11">Total Collecting</text>
-                        <text x="30" y="235" fill="#22c55e" font-size="24" font-weight="bold">$245,000</text>
-                        <text x="30" y="255" fill="#94a3b8" font-size="10">12 active tenants</text>
-                        
-                        <!-- Tenant List -->
-                        <text x="30" y="290" fill="#1e293b" font-size="13" font-weight="bold">Recent Activity</text>
-                        
-                        <rect x="20" y="300" width="260" height="50" rx="6" fill="#f8fafc"/>
-                        <circle cx="30" cy="325" r="12" fill="#7c3aed"/>
-                        <text x="50" y="320" fill="#1e293b" font-size="11" font-weight="600">John Doe</text>
-                        <text x="50" y="333" fill="#64748b" font-size="9">Paid $15,000 - Today</text>
-                        <text x="250" y="325" text-anchor="end" fill="#22c55e" font-size="11" font-weight="bold">✓</text>
-                        
-                        <rect x="20" y="360" width="260" height="50" rx="6" fill="#fef2f2"/>
-                        <circle cx="30" cy="385" r="12" fill="#ef4444"/>
-                        <text x="50" y="380" fill="#1e293b" font-size="11" font-weight="600">Jane Smith</text>
-                        <text x="50" y="393" fill="#64748b" font-size="9">Payment due - 5 days</text>
-                        <text x="250" y="385" text-anchor="end" fill="#ef4444" font-size="11" font-weight="bold">!</text>
-                        
-                        <!-- Bottom Navigation -->
-                        <rect x="15" y="545" width="270" height="40" fill="#f0f9ff" stroke-top="1px solid #e2e8f0"/>
-                        <text x="45" y="570" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">Dashboard</text>
-                        <text x="110" y="570" text-anchor="middle" fill="#cbd5e1" font-size="12">Tenants</text>
-                        <text x="175" y="570" text-anchor="middle" fill="#cbd5e1" font-size="12">Payments</text>
-                        <text x="245" y="570" text-anchor="middle" fill="#cbd5e1" font-size="12">More</text>
-                    </svg>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Problems Section -->
-    <section class="problems-section" id="problems">
-        <div class="container">
-            <h2 class="section-title">Common Challenges for Landlords</h2>
-            <p class="section-subtitle">These are the pain points our app solves</p>
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="problem-card">
-                        <div class="problem-icon">
-                            <i class="fas fa-hourglass-end"></i>
+    <main id="home">
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <img class="app-icon-large" src="assets/play-store/app-icon.png" width="156" height="156" alt="LandlordPro app icon">
+                            <div>
+                                <p class="text-uppercase fw-bold text-primary mb-1">Available on Google Play</p>
+                                <p class="mb-0 text-secondary">LandlordPro - Rent Tracker</p>
+                            </div>
                         </div>
-                        <h4 class="problem-title">Late or Missed Payments</h4>
-                        <p class="problem-text">Tenants forget to pay rent on time, leading to irregular cash flow and financial uncertainty for landlords.</p>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="problem-card">
-                        <div class="problem-icon">
-                            <i class="fas fa-comments"></i>
+                        <h1 class="hero-title mb-4">Track rent payments and tenant reminders.</h1>
+                        <p class="hero-subtitle mb-4">LandlordPro is a simple, private Android app for landlords who need a clearer dashboard for rent payments, tenants, properties, finances, expenses, and reminders.</p>
+                        <div class="d-flex flex-wrap gap-3 align-items-center">
+                            <a href="https://play.google.com/store/apps/details?id=com.digispher.landlordpro" class="play-badge" target="_blank" rel="noopener noreferrer" aria-label="Get LandlordPro on Google Play">
+                                <span class="play-triangle" aria-hidden="true"></span>
+                                <span>
+                                    <span class="d-block small text-uppercase">Get it on</span>
+                                    <span class="fw-bold">Google Play</span>
+                                </span>
+                            </a>
+                            <a href="#features" class="btn btn-outline-primary btn-lg">Explore Features</a>
                         </div>
-                        <h4 class="problem-title">Manual Communication</h4>
-                        <p class="problem-text">Sending reminders via multiple channels is tedious and often leads to forgotten follow-ups.</p>
                     </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="problem-card">
-                        <div class="problem-icon">
-                            <i class="fas fa-file-alt"></i>
-                        </div>
-                        <h4 class="problem-title">Poor Record Keeping</h4>
-                        <p class="problem-text">Tracking payments in spreadsheets or notebooks makes it difficult to maintain accurate records and generate reports.</p>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="problem-card">
-                        <div class="problem-icon">
-                            <i class="fas fa-globe"></i>
-                        </div>
-                        <h4 class="problem-title">Multi-Currency Complexity</h4>
-                        <p class="problem-text">Managing tenants in different countries requires constant currency conversions and creates accounting headaches.</p>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="problem-card">
-                        <div class="problem-icon">
-                            <i class="fas fa-lock"></i>
-                        </div>
-                        <h4 class="problem-title">Security & Privacy Concerns</h4>
-                        <p class="problem-text">Paper records and unencrypted spreadsheets pose risks to tenant and financial data security.</p>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="problem-card">
-                        <div class="problem-icon">
-                            <i class="fas fa-chart-bar"></i>
-                        </div>
-                        <h4 class="problem-title">Lack of Real-Time Insights</h4>
-                        <p class="problem-text">Without a dashboard, landlords can't quickly see which payments are outstanding or track collection trends.</p>
+                    <div class="col-lg-6">
+                        <img class="hero-shot" src="assets/play-store/screenshot-2.png" width="274" height="592" alt="LandlordPro dashboard screenshot showing expected monthly income, collected rent, outstanding rent, occupancy, and net income" fetchpriority="high">
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Features Section -->
-    <section class="features-section" id="features">
-        <div class="container">
-            <h2 class="section-title">Powerful Features Built for You</h2>
-            <p class="section-subtitle">Everything you need to manage your rental business</p>
-            <div class="row">
-                <div class="col-lg-4 col-md-6">
-                    <div class="feature-box">
-                        <div class="feature-icon">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                        <h4 class="feature-title">Real-Time Dashboard</h4>
-                        <p class="feature-text">View outstanding payments, total collections, and tenant status at a glance with live updates.</p>
+        <section class="section-padding section-problems" aria-labelledby="problems-title">
+            <div class="container">
+                <div class="row justify-content-center text-center mb-5">
+                    <div class="col-lg-8">
+                        <h2 class="section-title" id="problems-title">Built Around Real Landlord Work</h2>
+                        <p class="section-subtitle">The app focuses on rent, tenants, property records, finances, expenses, and reminders that usually get scattered across notebooks, spreadsheets, and messages.</p>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="feature-box">
-                        <div class="feature-icon">
-                            <i class="fas fa-user-plus"></i>
-                        </div>
-                        <h4 class="feature-title">Tenant Management</h4>
-                        <p class="feature-text">Add, edit, and organize tenant information including payment history and contact details.</p>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <article class="problem-card">
+                            <p class="problem-label mb-2">Payments</p>
+                            <h3 class="h5">Late or Missed Rent</h3>
+                            <p class="mb-0 text-secondary">See which tenant months are paid, pending, or overdue without rebuilding a spreadsheet every week.</p>
+                        </article>
                     </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="feature-box">
-                        <div class="feature-icon">
-                            <i class="fas fa-bell"></i>
-                        </div>
-                        <h4 class="feature-title">Smart Reminders</h4>
-                        <p class="feature-text">Automated reminders sent via WhatsApp and SMS before payment due dates.</p>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="problem-card">
+                            <p class="problem-label mb-2">Tenants</p>
+                            <h3 class="h5">Scattered Tenant Records</h3>
+                            <p class="mb-0 text-secondary">Keep property, unit, lease, and tenant details in one place so each decision has context.</p>
+                        </article>
                     </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="feature-box">
-                        <div class="feature-icon">
-                            <i class="fas fa-credit-card"></i>
-                        </div>
-                        <h4 class="feature-title">Payment Tracker</h4>
-                        <p class="feature-text">Track every payment, track late payments, and maintain a complete audit trail.</p>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="feature-box">
-                        <div class="feature-icon">
-                            <i class="fas fa-money-bill-wave"></i>
-                        </div>
-                        <h4 class="feature-title">Multi-Currency Support</h4>
-                        <p class="feature-text">Manage properties and tenants across different countries with automatic currency conversion.</p>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="feature-box">
-                        <div class="feature-icon">
-                            <i class="fas fa-mobile-alt"></i>
-                        </div>
-                        <h4 class="feature-title">Easy to Use</h4>
-                        <p class="feature-text">Intuitive interface designed for simplicity - no training needed, start managing in minutes.</p>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="problem-card">
+                            <p class="problem-label mb-2">Expenses</p>
+                            <h3 class="h5">Hidden House Costs</h3>
+                            <p class="mb-0 text-secondary">Repairs, utilities, insurance, and recurring costs can quietly distort profit unless they are logged as they happen.</p>
+                        </article>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Benefits Section -->
-    <section class="benefits-section" id="benefits">
-        <div class="container">
-            <h2 class="section-title">Why Choose LandlordPro?</h2>
-            <p class="section-subtitle">See how it transforms your rental business</p>
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="benefit-item">
-                        <div class="benefit-icon">
-                            <i class="fas fa-check-circle"></i>
-                        </div>
-                        <div class="benefit-content">
-                            <h4>Reduce Late Payments by 60%</h4>
-                            <p>Automated reminders via WhatsApp and SMS ensure tenants never forget payment deadlines.</p>
-                        </div>
-                    </div>
-
-                    <div class="benefit-item">
-                        <div class="benefit-icon">
-                            <i class="fas fa-clock"></i>
-                        </div>
-                        <div class="benefit-content">
-                            <h4>Save 10+ Hours Per Month</h4>
-                            <p>Automate payment tracking and reminders instead of manual follow-ups.</p>
-                        </div>
-                    </div>
-
-                    <div class="benefit-item">
-                        <div class="benefit-icon">
-                            <i class="fas fa-eye"></i>
-                        </div>
-                        <div class="benefit-content">
-                            <h4>Complete Visibility</h4>
-                            <p>Real-time dashboard shows outstanding payments and collection trends instantly.</p>
-                        </div>
+        <section class="section-padding section-features" id="features" aria-labelledby="features-title">
+            <div class="container">
+                <div class="row justify-content-center text-center mb-5">
+                    <div class="col-lg-8">
+                        <h2 class="section-title" id="features-title">LandlordPro Features</h2>
+                        <p class="section-subtitle">Each feature is designed for private landlords who want a practical app, not a complicated property management portal.</p>
                     </div>
                 </div>
-
-                <div class="col-lg-6">
-                    <div class="benefit-item">
-                        <div class="benefit-icon">
-                            <i class="fas fa-globe"></i>
-                        </div>
-                        <div class="benefit-content">
-                            <h4>Expand Globally</h4>
-                            <p>Multi-currency support lets you manage properties in different countries seamlessly.</p>
-                        </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <article class="feature-card">
+                            <img class="feature-image" src="assets/play-store/screenshot-2.png" width="274" height="592" loading="lazy" alt="LandlordPro dashboard screenshot">
+                            <div class="feature-body">
+                                <p class="feature-kicker mb-2">Overview</p>
+                                <h3 class="h5">Dashboard</h3>
+                                <p class="mb-0 text-secondary">See expected monthly income, collected rent, outstanding rent, occupancy, and net income at a glance.</p>
+                            </div>
+                        </article>
                     </div>
-
-                    <div class="benefit-item">
-                        <div class="benefit-icon">
-                            <i class="fas fa-shield-alt"></i>
-                        </div>
-                        <div class="benefit-content">
-                            <h4>Secure & Reliable</h4>
-                            <p>Bank-level encryption keeps your financial data and tenant information safe.</p>
-                        </div>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="feature-card">
+                            <img class="feature-image" src="assets/play-store/screenshot-3.png" width="274" height="592" loading="lazy" alt="LandlordPro property portfolio screenshot">
+                            <div class="feature-body">
+                                <p class="feature-kicker mb-2">Records</p>
+                                <h3 class="h5">Property Portfolio</h3>
+                                <p class="mb-0 text-secondary">Track properties, units, occupied units, next due dates, and estimated monthly income from one property view.</p>
+                            </div>
+                        </article>
                     </div>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="feature-card">
+                            <img class="feature-image" src="assets/play-store/screenshot-4.png" width="274" height="592" loading="lazy" alt="LandlordPro tenant management screenshot">
+                            <div class="feature-body">
+                                <p class="feature-kicker mb-2">Tenants</p>
+                                <h3 class="h5">Tenant Management</h3>
+                                <p class="mb-0 text-secondary">Manage tenant status, rent cycle, due date, balance, and overdue payments from a focused tenant list.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="feature-card">
+                            <img class="feature-image" src="assets/play-store/screenshot-1.png" width="274" height="592" loading="lazy" alt="LandlordPro financial center screenshot">
+                            <div class="feature-body">
+                                <p class="feature-kicker mb-2">Rent</p>
+                                <h3 class="h5">Payment Tracker</h3>
+                                <p class="mb-0 text-secondary">Track recent financial activity, rent payments, cash flow, income totals, and outstanding balances.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4" id="expenses">
+                        <article class="feature-card">
+                            <img class="feature-image" src="assets/play-store/screenshot-1.png" width="274" height="592" loading="lazy" alt="LandlordPro finance screenshot with income and expense tabs">
+                            <div class="feature-body">
+                                <p class="feature-kicker mb-2">Expenses</p>
+                                <h3 class="h5">Operating Expense Tracker</h3>
+                                <p class="mb-0 text-secondary">Use the finance center to monitor income, expenses, operating balance, and recent landlord activity.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <article class="feature-card">
+                            <img class="feature-image" src="assets/play-store/screenshot-5.png" width="333" height="592" loading="lazy" alt="LandlordPro settings screenshot with currency selection">
+                            <div class="feature-body">
+                                <p class="feature-kicker mb-2">Settings</p>
+                                <h3 class="h5">Currency Selection</h3>
+                                <p class="mb-0 text-secondary">Choose a preferred currency and keep amounts readable for your rental records.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                    <div class="benefit-item">
-                        <div class="benefit-icon">
-                            <i class="fas fa-smile"></i>
-                        </div>
-                        <div class="benefit-content">
-                            <h4>Peace of Mind</h4>
-                            <p>Never worry about lost records or forgotten payments again.</p>
+        <section class="section-padding section-screenshots" aria-labelledby="screenshots-title">
+            <div class="container">
+                <div class="row justify-content-center text-center mb-5">
+                    <div class="col-lg-8">
+                        <h2 class="section-title" id="screenshots-title">App Screenshots</h2>
+                        <p class="section-subtitle">Real screenshots from the LandlordPro Google Play listing.</p>
+                    </div>
+                </div>
+                <div class="screenshot-strip">
+                    <div class="screenshot-card">
+                        <img src="assets/play-store/screenshot-2.png" width="274" height="592" loading="lazy" alt="Dashboard screen from LandlordPro">
+                    </div>
+                    <div class="screenshot-card">
+                        <img src="assets/play-store/screenshot-1.png" width="274" height="592" loading="lazy" alt="Finances screen from LandlordPro">
+                    </div>
+                    <div class="screenshot-card">
+                        <img src="assets/play-store/screenshot-3.png" width="274" height="592" loading="lazy" alt="Properties screen from LandlordPro">
+                    </div>
+                    <div class="screenshot-card">
+                        <img src="assets/play-store/screenshot-4.png" width="274" height="592" loading="lazy" alt="Tenants screen from LandlordPro">
+                    </div>
+                    <div class="screenshot-card">
+                        <img src="assets/play-store/screenshot-5.png" width="333" height="592" loading="lazy" alt="Settings and currency screen from LandlordPro">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding section-benefits" aria-labelledby="benefits-title">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-5">
+                        <h2 class="section-title" id="benefits-title">Clearer Records, Faster Decisions</h2>
+                        <p class="section-subtitle">LandlordPro keeps rent, tenant, property, and finance views close together so you can understand each rental faster.</p>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="row g-4">
+                            <div class="col-sm-6">
+                                <div class="p-4 bg-white border rounded-2 h-100">
+                                    <div class="benefit-number mb-2">1</div>
+                                    <h3 class="h5">Know Who Paid</h3>
+                                    <p class="mb-0 text-secondary">Payment records make arrears and follow-ups easier to handle.</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="p-4 bg-white border rounded-2 h-100">
+                                    <div class="benefit-number mb-2">2</div>
+                                    <h3 class="h5">See True Costs</h3>
+                                    <p class="mb-0 text-secondary">Expense tracking helps reveal the real cost of maintaining each house.</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="p-4 bg-white border rounded-2 h-100">
+                                    <div class="benefit-number mb-2">3</div>
+                                    <h3 class="h5">Monitor Finances</h3>
+                                    <p class="mb-0 text-secondary">Income, expenses, and net operating balance stay visible in the finance center.</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="p-4 bg-white border rounded-2 h-100">
+                                    <div class="benefit-number mb-2">4</div>
+                                    <h3 class="h5">Stay Simple</h3>
+                                    <p class="mb-0 text-secondary">The Play listing describes the app as simple and private for everyday landlord work.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- CTA Section -->
-    <section class="cta-section" id="download">
-        <div class="container">
-            <h2 class="cta-title">Ready to Transform Your Rental Business?</h2>
-            <p class="cta-subtitle">Download LandlordPro today and start managing payments effortlessly</p>
-            
-            <div class="app-store-buttons">
-                <a href="https://play.google.com/store/apps/details?id=com.landlordpro.app" class="store-button" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-google-play store-button-icon"></i>
-                    <div style="text-align: left;">
-                        <div style="font-size: 0.65rem; opacity: 0.9; letter-spacing: 0.5px;">GET IT ON</div>
-                        <div style="font-size: 0.9rem; font-weight: 700;">Google Play</div>
+        <section class="section-padding section-blog" id="blog" aria-labelledby="blog-title">
+            <div class="container">
+                <div class="row justify-content-between align-items-end mb-5 g-3">
+                    <div class="col-lg-7">
+                        <h2 class="section-title" id="blog-title">Helpful Blog Guides for Landlords</h2>
+                        <p class="section-subtitle mb-0">Practical articles for improving rent collection, expense records, and property management habits.</p>
                     </div>
+                    <div class="col-lg-auto">
+                        <a class="btn btn-outline-primary" href="blog/">View All Blog Posts</a>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <article class="blog-card">
+                            <p class="small text-primary fw-bold text-uppercase mb-2">Rent Collection</p>
+                            <h3 class="h5"><a href="blog/rent-payment-tracking.html">Rent Tracker for Landlords: How to Track Payments Without Spreadsheet Chaos</a></h3>
+                            <p class="mb-0 text-secondary">A practical tenant payment history system for rent, partial payments, balances, and follow-up.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="blog-card">
+                            <p class="small text-primary fw-bold text-uppercase mb-2">Expenses</p>
+                            <h3 class="h5"><a href="blog/house-expense-tracking.html">Landlord Expense Tracking: What to Record for Each Rental Property</a></h3>
+                            <p class="mb-0 text-secondary">What rental expenses to record, how to group costs, and why expenses matter for profitability.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="blog-card">
+                            <p class="small text-primary fw-bold text-uppercase mb-2">Tenants</p>
+                            <h3 class="h5"><a href="blog/tenant-reminder-best-practices.html">Tenant Tracker Tips: Better Rent Reminders Without Awkward Messages</a></h3>
+                            <p class="mb-0 text-secondary">How to remind tenants about rent while keeping communication calm, clear, and documented.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding section-faq" id="faq" aria-labelledby="faq-title">
+            <div class="container">
+                <div class="row justify-content-center text-center mb-5">
+                    <div class="col-lg-8">
+                        <h2 class="section-title" id="faq-title">LandlordPro FAQ</h2>
+                        <p class="section-subtitle">Short answers for landlords comparing rent tracking apps and tenant reminder tools.</p>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <article class="faq-item">
+                            <h3 class="h5">What is LandlordPro?</h3>
+                            <p class="mb-0 text-secondary">LandlordPro is an Android rent tracker app for landlords who need payment, tenant, property, finance, and reminder tools.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="faq-item">
+                            <h3 class="h5">Does it track expenses?</h3>
+                            <p class="mb-0 text-secondary">Yes. The finance screen includes income, expenses, net cash flow, and recent financial activity.</p>
+                        </article>
+                    </div>
+                    <div class="col-md-4">
+                        <article class="faq-item">
+                            <h3 class="h5">Where can I download it?</h3>
+                            <p class="mb-0 text-secondary">LandlordPro is available on Google Play for Android users.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section" id="download">
+            <div class="container text-center">
+                <p class="text-uppercase fw-bold mb-3">Android rental management app</p>
+                <h2 class="display-6 fw-bold mb-3">Download LandlordPro on Google Play</h2>
+                <p class="lead mb-4">Start tracking rent payments, tenants, properties, finances, and reminders from your phone.</p>
+                <a href="https://play.google.com/store/apps/details?id=com.digispher.landlordpro" class="play-badge" target="_blank" rel="noopener noreferrer" aria-label="Download LandlordPro on Google Play">
+                    <span class="play-triangle" aria-hidden="true"></span>
+                    <span>
+                        <span class="d-block small text-uppercase">Available on</span>
+                        <span class="fw-bold">Google Play</span>
+                    </span>
                 </a>
             </div>
+        </section>
+    </main>
 
-            <p style="opacity: 0.9; margin-top: 30px;">
-                <i class="fas fa-star" style="color: #fbbf24;"></i>
-                <i class="fas fa-star" style="color: #fbbf24;"></i>
-                <i class="fas fa-star" style="color: #fbbf24;"></i>
-                <i class="fas fa-star" style="color: #fbbf24;"></i>
-                <i class="fas fa-star" style="color: #fbbf24;"></i>
-                <span style="margin-left: 10px;">Rated 4.9/5 by 500+ Landlords</span>
-            </p>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer>
         <div class="container">
-            <div class="row">
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <h5 style="margin-bottom: 20px;">
-                        <i class="fas fa-building"></i> LandlordPro
-                    </h5>
-                    <p>Simplifying rental property management for small landlords worldwide.</p>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h2 class="h5 d-flex align-items-center"><img class="brand-icon" src="assets/play-store/app-icon.png" width="68" height="68" alt="" aria-hidden="true">LandlordPro</h2>
+                    <p class="mb-0">A simple, private rent tracker app for landlords who want clearer rent, tenant, property, and finance records.</p>
                 </div>
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <h5 style="margin-bottom: 20px;">Quick Links</h5>
-                    <ul style="list-style: none; padding: 0;">
-                        <li><a href="#home" class="footer-link">Home</a></li>
+                <div class="col-sm-6 col-lg-2">
+                    <h3 class="h6">Site</h3>
+                    <ul class="list-unstyled mb-0">
                         <li><a href="#features" class="footer-link">Features</a></li>
-                        <li><a href="#benefits" class="footer-link">Benefits</a></li>
+                        <li><a href="#expenses" class="footer-link">Expenses</a></li>
+                        <li><a href="#faq" class="footer-link">FAQ</a></li>
+                        <li><a href="blog/" class="footer-link">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <h3 class="h6">Support</h3>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="mailto:salmyachraf@gmail.com" class="footer-link">Email Support</a></li>
                         <li><a href="privacy-policy.html" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="https://play.google.com/store/apps/details?id=com.digispher.landlordpro" class="footer-link" target="_blank" rel="noopener noreferrer">Google Play</a></li>
                     </ul>
                 </div>
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <h5 style="margin-bottom: 20px;">Support</h5>
-                    <ul style="list-style: none; padding: 0;">
-                        <li><a href="mailto:support@landlordpro.app" class="footer-link">Email Support</a></li>
-                        <li><a href="#" class="footer-link">Help Center</a></li>
-                        <li><a href="#" class="footer-link">Contact Us</a></li>
-                        <li><a href="#" class="footer-link">FAQ</a></li>
-                    </ul>
-                </div>
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <h5 style="margin-bottom: 20px;">Follow Us</h5>
-                    <div style="display: flex; gap: 15px; font-size: 1.3rem;">
-                        <a href="#" class="footer-link"><i class="fab fa-facebook"></i></a>
-                        <a href="#" class="footer-link"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="footer-link"><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="footer-link"><i class="fab fa-linkedin"></i></a>
-                    </div>
+                <div class="col-lg-3">
+                    <h3 class="h6">For Landlords</h3>
+                    <p class="mb-0">Use the app to replace ad hoc notebooks and scattered payment messages with a focused mobile workflow.</p>
                 </div>
             </div>
-            <hr style="opacity: 0.2; margin: 30px 0;">
-            <div class="text-center">
-                <p style="margin: 0; opacity: 0.8;">&copy; 2026 LandlordPro. All rights reserved. | <a href="privacy-policy.html" class="footer-link">Privacy Policy</a></p>
-            </div>
+            <hr class="border-secondary my-4">
+            <p class="small mb-0 text-center">&copy; 2026 LandlordPro. All rights reserved.</p>
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
 </body>
 </html>
